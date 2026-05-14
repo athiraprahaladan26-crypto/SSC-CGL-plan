@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SSC CGL 2026 – 70 Day Plan</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#080c10;color:#cbd5e1;font-family:sans-serif;font-size:14px}
+
+.header{background:#0e1420;border-bottom:1px solid #1a2235;padding:20px 14px 14px;position:sticky;top:0;z-index:50}
+.eyebrow{font-size:10px;letter-spacing:3px;color:#6366f1;text-align:center;margin-bottom:4px;text-transform:uppercase}
+.title{font-size:24px;font-weight:bold;text-align:center;color:#f1f5f9;margin-bottom:2px}
+.sub{font-size:11px;color:#475569;text-align:center;margin-bottom:14px;letter-spacing:1px}
+
+.stats{display:flex;justify-content:center;gap:24px;margin-bottom:12px}
+.stat{text-align:center}
+.sv{font-size:22px;font-weight:bold;color:#f1f5f9}
+.sl{font-size:10px;color:#475569;text-transform:uppercase;letter-spacing:1px}
+#stat-pct{color:#818cf8}
+
+.prog-wrap{max-width:480px;margin:0 auto 12px}
+.prog-labels{display:flex;justify-content:space-between;font-size:10px;color:#475569;margin-bottom:4px}
+.prog-track{height:5px;background:#1e293b;border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#6366f1,#8b5cf6,#ec4899);border-radius:99px;transition:width 0.4s;width:0%}
+
+.filters{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.fb{font-size:11px;padding:4px 12px;border-radius:99px;border:1px solid #1a2235;background:transparent;color:#475569;cursor:pointer}
+.fb.on{background:#6366f1;border-color:#6366f1;color:#fff}
+.srch{font-size:11px;padding:4px 12px;border-radius:99px;border:1px solid #1a2235;background:#0e1420;color:#cbd5e1;width:130px;outline:none}
+
+.list{max-width:640px;margin:0 auto;padding:12px 10px 80px}
+.ph-head{font-size:10px;letter-spacing:2px;color:#475569;padding:14px 4px 6px;text-transform:uppercase}
+
+.card{margin-bottom:7px;border-radius:12px;border:1px solid #1a2235;background:#0e1420;overflow:hidden}
+.card.today{border-color:#6366f1}
+.card.done{opacity:0.6;border-color:#1a2a1a;background:#0a100a}
+
+.dh{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer}
+.card.today .dh{background:rgba(99,102,241,0.07)}
+
+.dn{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;background:#1e293b;color:#475569;flex-shrink:0}
+.card.done .dn{background:#166534;color:#fff}
+.card.today .dn{background:#6366f1;color:#fff}
+
+.di{flex:1;min-width:0}
+.ddr{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dd{font-size:13px;font-weight:500;color:#e2e8f0}
+.card.today .dd{color:#818cf8}
+.tb{font-size:9px;background:#6366f1;color:#fff;border-radius:4px;padding:1px 6px}
+.pb{font-size:9px;border-radius:4px;padding:1px 6px}
+.p1{background:#14532d;color:#22c55e}
+.p2{background:#0c4a6e;color:#38bdf8}
+.p3{background:#7f1d1d;color:#f87171}
+.ds{font-size:11px;color:#475569;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arr{color:#475569;font-size:11px;flex-shrink:0;transition:transform 0.2s}
+.card.open .arr{transform:rotate(180deg)}
+
+.tbody{border-top:1px solid #1a2235;padding:2px 14px 12px}
+.tr{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #0a0f18;cursor:pointer}
+.tr:last-child{border-bottom:none}
+.chk{width:20px;height:20px;border-radius:5px;border:2px solid #334155;background:transparent;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-size:11px;font-weight:bold;color:transparent;transition:all 0.15s}
+.tr.done .chk{color:#000}
+.tright{flex:1}
+.tm{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.stag{font-size:9px;border-radius:4px;padding:1px 7px;font-weight:bold}
+.thrs{font-size:9px;color:#475569}
+.ttop{font-size:12px;color:#cbd5e1;margin-top:3px;line-height:1.4}
+.tr.done .ttop{text-decoration:line-through;color:#475569}
+
+.footer{text-align:center;padding:16px;font-size:10px;color:#1e293b;letter-spacing:2px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="eyebrow">SSC CGL 2026 — TIER 1</div>
+  <div class="title">Your 70-Day Battle Plan</div>
+  <div class="sub">12 MAY 2026 → 20 JULY 2026</div>
+  <div class="stats">
+    <div class="stat"><div class="sv" id="stat-done">0</div><div class="sl">Days Done</div></div>
+    <div class="stat"><div class="sv" id="stat-pct">0%</div><div class="sl">Complete</div></div>
+    <div class="stat"><div class="sv" id="stat-left">70</div><div class="sl">Remaining</div></div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-labels"><span id="pl">0 days done</span><span id="pr">0%</span></div>
+    <div class="prog-track"><div class="prog-fill" id="pf"></div></div>
+  </div>
+  <div class="filters">
+    <button class="fb on" onclick="filt('All',this)">All</button>
+    <button class="fb" onclick="filt('1',this)">Phase 1</button>
+    <button class="fb" onclick="filt('2',this)">Phase 2</button>
+    <button class="fb" onclick="filt('3',this)">Phase 3</button>
+    <input class="srch" type="text" placeholder="Search topic…" oninput="doSearch(this.value)"/>
+  </div>
+</div>
+
+<div class="list" id="list"></div>
+<div class="footer">MINIMUM 3 HRS EVERY SINGLE DAY. NO EXCUSES.</div>
+
+<script>
+var Q=['Percentage','Profit & Loss','Simple & Compound Interest','Ratio & Proportion','Time & Work','Speed, Distance & Time','Averages','Mixtures & Alligations','Number System','LCM & HCF','Simplification','Algebra Basics','Algebra Advanced','Geometry - Lines & Angles','Geometry - Triangles','Geometry - Circles','Mensuration 2D','Mensuration 3D','Trigonometry Basics','Trigonometry Advanced','Data Interpretation','Pipes & Cisterns','Partnership','Probability Basics','Coordinate Geometry','Statistics Basics','Square Roots & Surds','Boats & Streams','Train Problems','Revision - All Quant'];
+var R=['Number Series','Letter Series','Analogy (Number)','Analogy (Letter)','Coding-Decoding','Blood Relations','Direction & Distance','Ranking & Arrangement','Venn Diagrams','Syllogism','Matrix','Mirror & Water Image','Paper Folding','Figure Completion','Embedded Figures','Classification (Odd One Out)','Statement & Conclusion','Seating Arrangement','Alphabet Test','Dictionary Order','Missing Number','Mathematical Operations','Word Formation','Input-Output','Non-Verbal Series','Cube & Dice','Calendar & Clock','Logical Deduction','Pattern Completion','Revision - All Reasoning'];
+var E=['Noun & Pronoun','Verb Tenses','Subject-Verb Agreement','Articles','Prepositions','Conjunctions','Active & Passive Voice','Direct & Indirect Speech','Error Spotting (1)','Error Spotting (2)','Sentence Improvement (1)','Sentence Improvement (2)','Fill in the Blanks','Cloze Test (1)','Cloze Test (2)','Synonyms (Vocab batch 1)','Antonyms (Vocab batch 1)','Idioms & Phrases (1)','Idioms & Phrases (2)','One Word Substitution (1)','One Word Substitution (2)','Reading Comprehension (1)','Reading Comprehension (2)','Para Jumbles','Sentence Rearrangement','Spelling Correction','Word Usage in Context','Synonyms & Antonyms (batch 2)','Phrase Replacement','Revision - All English'];
+var G=['Indian History - Ancient','Indian History - Medieval','Indian History - Modern','Indian Geography - Physical','Indian Geography - Economic','World Geography','Indian Polity - Constitution','Indian Polity - Parliament','Indian Economy - Basics','Indian Economy - Budget & Banking','Science - Physics (1)','Science - Physics (2)','Science - Chemistry (1)','Science - Chemistry (2)','Science - Biology (1)','Science - Biology (2)','Static GK - Awards & Honours','Static GK - Books & Authors','Static GK - Sports','Static GK - Important Days','Current Affairs - Jan-Feb 2026','Current Affairs - Mar-Apr 2026','Current Affairs - May 2026','Environment & Ecology','Computer Basics','Revision - History & Geography','Revision - Polity & Economy','Revision - Science','Revision - Static GK','Revision - All GK'];
+var REV=[
+  ['Quant: Percentage, P&L, SI/CI','Reasoning: Series & Analogy','English: Error Spotting','GK: History'],
+  ['Quant: Ratio, Time & Work','Reasoning: Coding-Decoding','English: Active/Passive Voice','GK: Geography'],
+  ['Quant: Speed & Distance','Reasoning: Blood Relations','English: Cloze Test','GK: Polity'],
+  ['Quant: Algebra','Reasoning: Venn + Syllogism','English: Para Jumbles','GK: Economy'],
+  ['Quant: Geometry','Reasoning: Matrix + Mirror','English: Idioms & Phrases','GK: Science - Physics'],
+  ['Quant: Trigonometry','Reasoning: Direction & Distance','English: One Word Sub','GK: Science - Bio/Chem'],
+  ['Quant: Mensuration','Reasoning: Figure Series','English: Reading Comp','GK: Static GK'],
+  ['Quant: DI','Reasoning: Statement & Conclusion','English: Vocab - Syn/Ant','GK: Current Affairs'],
+  ['Quant: Number System','Reasoning: Seating + Arrangement','English: Sentence Improvement','GK: Full Revision'],
+  ['Quant: Mixed PYQs','Reasoning: Mixed PYQs','English: Mixed PYQs','GK: Mixed PYQs'],
+  ['Sectional Mock - Quant','Error Analysis - Quant','Sectional Mock - Reasoning','Error Analysis - Reasoning'],
+  ['Sectional Mock - English','Error Analysis - English','Sectional Mock - GK','Error Analysis - GK'],
+  ['Full Revision - Quant formulas','Full Revision - Reasoning tricks','Full Revision - English grammar','Full Revision - GK facts'],
+  ['Speed Drill - Quant (30 min)','Speed Drill - Reasoning (30 min)','Speed Drill - English (30 min)','Current Affairs Top 50 Q&A'],
+  ['Weak Topic Revision - Quant','Weak Topic Revision - Reasoning','Weak Topic Revision - English','GK Capsule Revision'],
+  ['PYQ Paper 2024 - Quant','PYQ Paper 2024 - Reasoning','PYQ Paper 2024 - English','PYQ Paper 2024 - GK'],
+  ['Sectional Mock - Quant (target 40/50)','Error Analysis','Sectional Mock - English (target 40/50)','Error Analysis'],
+  ['Sectional Mock - Reasoning (target 40/50)','Error Analysis','Revision - Mensuration & Trig','Current Affairs Revision'],
+  ['Full Quant Revision','Full Reasoning Revision','Full English Revision','Full GK Revision'],
+  ['PYQ Paper 2023','Full Analysis','Weak spots revision','Current Affairs final batch'],
+  ['Sectional Mock Day','All 4 sections back to back','Error log update','Light GK reading']
+];
+var MOCK=[
+  ['MOCK','Full Mock #1 (60 min strict) + Full Analysis'],
+  ['ANALYSIS','Deep Error Analysis - Mock #1 + Weak Topic Fix'],
+  ['MOCK','Full Mock #2 (60 min strict) + Full Analysis'],
+  ['ANALYSIS','Deep Error Analysis - Mock #2 + Weak Topic Fix'],
+  ['MOCK','Full Mock #3 (60 min strict) + Full Analysis'],
+  ['REVISION','Weak Topic Revision (focus on lowest scoring section)'],
+  ['GK','Light Revision + GK Current Affairs (Sunday)'],
+  ['MOCK','Full Mock #4 (60 min strict) + Full Analysis'],
+  ['ANALYSIS','Deep Error Analysis - Mock #4 + Speed Drills'],
+  ['MOCK','Full Mock #5 (60 min strict) + Full Analysis'],
+  ['ANALYSIS','Deep Error Analysis - Mock #5 + Weak Topic Fix'],
+  ['MOCK','Full Mock #6 (60 min strict) + Full Analysis'],
+  ['REVISION','Weak Topic Revision + Formula Sheet Review'],
+  ['GK','Light Revision + GK Current Affairs (Sunday)'],
+  ['MOCK','Full Mock #7 (60 min strict) + Full Analysis'],
+  ['ANALYSIS','Deep Error Analysis - Mock #7 + Speed Drills'],
+  ['MOCK','Full Mock #8 (60 min strict) + Full Analysis'],
+  ['ANALYSIS','Deep Error Analysis - Mock #8 + Weak Topic Fix'],
+  ['MOCK','Full Mock #9 (Target 135+) + Full Analysis'],
+  ['REVISION','Final Formula & Trick Revision - All Subjects'],
+  ['GK','Final GK Revision + Light Mock (do not stress)']
+];
+
+var SC={Quant:'#f59e0b',Reasoning:'#a78bfa',English:'#34d399',GK:'#38bdf8',Practice:'#f472b6',S1:'#f59e0b',S2:'#a78bfa',S3:'#34d399',S4:'#38bdf8',MOCK:'#ef4444',ANALYSIS:'#fb923c',REVISION:'#c084fc'};
+
+function addDays(n){var d=new Date('2026-05-12');d.setDate(d.getDate()+n);return d;}
+function dk(d){return d.toISOString().split('T')[0];}
+function fmt(d){return d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',weekday:'short'});}
+function sc(s){return SC[s]||'#94a3b8';}
+
+// Build plan
+var PLAN=[];
+for(var i=0;i<28;i++){
+  PLAN.push({date:addDays(i),phase:'1',pl:'Syllabus',
+    tasks:[{s:'Quant',t:Q[i],h:'1.5 hrs'},{s:'Reasoning',t:R[i],h:'1 hr'},{s:'English',t:E[i],h:'1 hr'},{s:'GK',t:G[i],h:'1 hr'},{s:'Practice',t:'Sectional mock / PYQs',h:'30 min'}]});
+}
+var s2=['S1','S2','S3','S4'];
+for(var i=0;i<21;i++){
+  var t=REV[i]||REV[20];
+  PLAN.push({date:addDays(28+i),phase:'2',pl:'Revision',
+    tasks:[{s:s2[0],t:t[0],h:'1-1.5 hrs'},{s:s2[1],t:t[1],h:'1-1.5 hrs'},{s:s2[2],t:t[2],h:'1-1.5 hrs'},{s:s2[3],t:t[3],h:'1-1.5 hrs'}]});
+}
+for(var i=0;i<21;i++){
+  PLAN.push({date:addDays(49+i),phase:'3',pl:'Mocks',
+    tasks:[{s:MOCK[i][0],t:MOCK[i][1],h:'5 hrs'}]});
+}
+
+var TODAY=dk(new Date());
+var checked={};
+var expanded=TODAY;
+var filterP='All';
+var searchQ='';
+
+function load(){try{var s=localStorage.getItem('ssc26');if(s)checked=JSON.parse(s);}catch(e){}}
+function save(){try{localStorage.setItem('ssc26',JSON.stringify(checked));}catch(e){}}
+function tk(k,i){return k+'-'+i;}
+function isDone(day){var k=dk(day.date);return day.tasks.every(function(_,i){return checked[tk(k,i)];});}
+
+function updateProg(){
+  var done=0;
+  for(var i=0;i<PLAN.length;i++){if(isDone(PLAN[i]))done++;}
+  var pct=Math.round(done/PLAN.length*100);
+  document.getElementById('stat-done').textContent=done;
+  document.getElementById('stat-pct').textContent=pct+'%';
+  document.getElementById('stat-left').textContent=PLAN.length-done;
+  document.getElementById('pl').textContent=done+' days done';
+  document.getElementById('pr').textContent=pct+'%';
+  document.getElementById('pf').style.width=pct+'%';
+}
+
+function render(){
+  var q=searchQ.toLowerCase();
+  var html='';
+  var lastP='';
+  var phLabels={'1':'Phase 1 - Syllabus Completion (Days 1-28)','2':'Phase 2 - Revision + Speed (Days 29-49)','3':'Phase 3 - Full Mock Intensive (Days 50-70)'};
+
+  for(var idx=0;idx<PLAN.length;idx++){
+    var day=PLAN[idx];
+    if(filterP!=='All'&&day.phase!==filterP)continue;
+    if(q){
+      var found=false;
+      for(var ti=0;ti<day.tasks.length;ti++){
+        if(day.tasks[ti].t.toLowerCase().indexOf(q)>=0||day.tasks[ti].s.toLowerCase().indexOf(q)>=0){found=true;break;}
+      }
+      if(!found)continue;
+    }
+
+    var k=dk(day.date);
+    var isToday=k===TODAY;
+    var done=isDone(day);
+    var isOpen=expanded===k;
+    var dayNum=idx+1;
+
+    if(day.phase!==lastP){
+      html+='<div class="ph-head">'+phLabels[day.phase]+'</div>';
+      lastP=day.phase;
+    }
+
+    var cc='card'+(isToday?' today':'')+(done?' done':'')+(isOpen?' open':'');
+    html+='<div class="'+cc+'" id="c-'+k+'">';
+    html+='<div class="dh" onclick="tog(\''+k+'\')">';
+    html+='<div class="dn">'+(done?'&#10003;':dayNum)+'</div>';
+    html+='<div class="di">';
+    html+='<div class="ddr"><span class="dd">'+fmt(day.date)+'</span>';
+    if(isToday)html+='<span class="tb">TODAY</span>';
+    html+='<span class="pb p'+day.phase+'">P'+day.phase+' '+day.pl+'</span></div>';
+    html+='<div class="ds">'+day.tasks.map(function(t){return t.s;}).join(' · ')+'</div>';
+    html+='</div>';
+    html+='<div class="arr">&#9660;</div>';
+    html+='</div>';
+
+    if(isOpen){
+      html+='<div class="tbody">';
+      for(var ti=0;ti<day.tasks.length;ti++){
+        var task=day.tasks[ti];
+        var tdone=!!checked[tk(k,ti)];
+        var col=sc(task.s);
+        var bg=col+'22';
+        html+='<div class="tr'+(tdone?' done':'')+'" onclick="togTask(\''+k+'\','+ti+')">';
+        html+='<div class="chk" style="'+(tdone?'border-color:'+col+';background:'+col+';color:#000':'border-color:#334155')+'">'+( tdone?'&#10003;':'')+'</div>';
+        html+='<div class="tright">';
+        html+='<div class="tm"><span class="stag" style="background:'+bg+';color:'+col+'">'+task.s+'</span><span class="thrs">'+task.h+'</span></div>';
+        html+='<div class="ttop">'+task.t+'</div>';
+        html+='</div></div>';
+      }
+      html+='</div>';
+    }
+    html+='</div>';
+  }
+
+  document.getElementById('list').innerHTML=html;
+  updateProg();
+}
+
+function tog(k){
+  expanded=(expanded===k?null:k);
+  render();
+  if(expanded){
+    setTimeout(function(){
+      var el=document.getElementById('c-'+k);
+      if(el)el.scrollIntoView({behavior:'smooth',block:'nearest'});
+    },60);
+  }
+}
+
+function togTask(k,ti){
+  var key=tk(k,ti);
+  checked[key]=!checked[key];
+  save();
+  render();
+}
+
+function filt(p,btn){
+  filterP=p;
+  var btns=document.querySelectorAll('.fb');
+  for(var i=0;i<btns.length;i++)btns[i].classList.remove('on');
+  btn.classList.add('on');
+  render();
+}
+
+function doSearch(v){searchQ=v;render();}
+
+load();
+render();
+</script>
+</body>
+</html>
